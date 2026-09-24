@@ -1,92 +1,75 @@
-# Modelo de Caso de Uso – ConectaSuporte
+# Modelo de Caso de Uso - ConectaSuporte
 
-**Grupo:** Paulo 10780379, Pedro
+Grupo: Paulo 10780379 e Pedro 10440155
 
-**Sistema proposto:** o ConectaSuporte é um sistema web de gestão de chamados técnicos para um provedor de internet. Ele centraliza a abertura de chamados (pelo cliente ou automaticamente, quando o monitoramento detecta uma queda de link), a triagem e atribuição a técnicos, o registro dos atendimentos em campo e o acompanhamento dos prazos de SLA.
+O ConectaSuporte é um sistema para um provedor de internet controlar os chamados de suporte. O cliente abre um chamado quando a internet dele tem algum problema, o atendente vê o chamado e passa para um técnico, e o técnico resolve e registra o que fez. O sistema de monitoramento também pode abrir chamado sozinho quando um link cai.
 
-## 1. Diagrama de Caso de Uso
+## Diagrama de Caso de Uso
+<img width="1055" height="807" alt="diagrama-caso-de-uso" src="https://github.com/user-attachments/assets/e86c84ae-dbac-42bd-b2d6-7083d49e54a0" />
 
 
-### Atores
-<img width="1055" height="807" alt="diagrama-caso-de-uso" src="https://github.com/user-attachments/assets/25915317-1bdf-48fc-8d45-02aedf735c25" />
 
-| Ator | Descrição |
-|---|---|
-| **Cliente** | Empresa ou pessoa que contrata o link de internet e abre chamados quando tem problemas. |
-| **Atendente** | Funcionário da central de suporte que analisa os chamados e define prioridade e técnico. |
-| **Técnico de Campo** | Profissional que executa o atendimento (remoto ou presencial) e registra a solução. |
-| **Administrador** | Gestor responsável pelos usuários do sistema e pelo acompanhamento dos indicadores de SLA. |
-| **Sistema de Monitoramento** | Sistema externo que monitora os links e abre chamados automaticamente quando detecta falhas. |
+Atores:
+- Cliente: quem contrata a internet e abre os chamados
+- Atendente: pessoa do suporte que analisa o chamado e escolhe o técnico
+- Técnico de Campo: resolve o problema e registra o atendimento
+- Administrador: cuida dos usuários e vê os relatórios
+- Sistema de Monitoramento: sistema externo que avisa quando um link cai
 
----
+## Especificações
 
-## 2. Especificações de Caso de Uso
+### UC01 - Abrir chamado (Paulo)
 
-### UC01 – Abrir chamado
-**Responsável:** Paulo
+**Ator principal:** Cliente
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Cliente |
-| **Ator secundário** | Sistema de Monitoramento |
-| **Descrição** | Permite ao cliente registrar um problema no seu serviço de internet, gerando um chamado com número de protocolo. |
-| **Pré-condições** | O cliente possui contrato ativo e está autenticado no sistema. |
-| **Pós-condições** | O chamado é registrado com status "Aberto", recebe um número de protocolo e entra na fila de triagem. |
+**Ator secundário:** Sistema de Monitoramento
 
-**Fluxo principal**
-1. O cliente seleciona a opção "Abrir chamado".
-2. O sistema exibe a lista de serviços (links) ativos do cliente.
-3. O cliente seleciona o serviço com problema.
-4. O sistema exibe as categorias de problema (sem conexão, lentidão, instabilidade, outros).
-5. O cliente escolhe a categoria e descreve o problema.
-6. O cliente confirma a abertura.
-7. O sistema valida os dados, registra o chamado com status "Aberto" e gera o número de protocolo.
-8. O sistema exibe o protocolo na tela e envia uma cópia por e-mail ao cliente.
+**Descrição:** O cliente abre um chamado para informar um problema na internet dele.
 
-**Fluxos alternativos**
-- **3a. Cliente possui apenas um serviço:** o sistema já seleciona o serviço automaticamente e segue para o passo 4.
-- **5a. Cliente anexa arquivo:** o cliente anexa um print ou foto do problema (até 5 MB) e o fluxo continua no passo 6.
-- **1a. Abertura automática:** o Sistema de Monitoramento detecta a queda de um link por mais de 5 minutos e envia os dados do serviço afetado. O sistema cria o chamado com categoria "Sem conexão" e prioridade "Alta", e segue para o passo 7.
+**Pré-condição:** O cliente precisa estar logado no sistema.
 
-**Fluxos de exceção**
-- **5b. Descrição não informada:** o sistema exibe "Descreva o problema para continuar" e volta ao passo 5.
-- **7a. Já existe chamado aberto para o mesmo serviço:** o sistema informa o número do chamado existente e pergunta se o cliente deseja apenas acompanhá-lo. Se sim, o caso de uso termina e o cliente é direcionado para "Acompanhar chamado".
+**Pós-condição:** O chamado fica salvo com status "Aberto" e o cliente recebe um número de protocolo.
 
-**Regras de negócio**
-- **RN01:** só é possível abrir chamado para serviços com contrato ativo.
-- **RN02:** o protocolo segue o formato AAAAMMDD-NNNNN.
+**Fluxo principal:**
+1. O cliente clica em "Abrir chamado".
+2. O sistema mostra os serviços de internet do cliente.
+3. O cliente escolhe o serviço que está com problema.
+4. O cliente escolhe o tipo de problema (sem internet, lentidão ou outro) e escreve o que está acontecendo.
+5. O cliente clica em "Enviar".
+6. O sistema salva o chamado e mostra o número do protocolo.
+7. O sistema manda um e-mail para o cliente com o protocolo.
 
----
+**Fluxos alternativos:**
+- 1a. O Sistema de Monitoramento percebe que o link do cliente caiu e o chamado é aberto automaticamente, já com o tipo "sem internet".
+- 3a. Se o cliente só tem um serviço, o sistema já escolhe ele e vai para o passo 4.
 
-### UC02 – Triar e atribuir chamado
-**Responsável:** Pedro
+**Fluxos de exceção:**
+- 4a. Se o cliente não escrever a descrição, o sistema mostra uma mensagem pedindo para preencher.
+- 6a. Se já tiver um chamado aberto para o mesmo serviço, o sistema avisa e mostra o chamado que já existe.
 
-| Campo | Descrição |
-|---|---|
-| **Ator principal** | Atendente |
-| **Descrição** | Permite ao atendente analisar um chamado aberto, definir sua prioridade e atribuí-lo a um técnico. |
-| **Pré-condições** | O atendente está autenticado e existe ao menos um chamado com status "Aberto". |
-| **Pós-condições** | O chamado passa para o status "Em atendimento", com prioridade e técnico definidos, e o cliente é notificado. |
+### UC02 - Triar e atribuir chamado (Pedro)
 
-**Fluxo principal**
-1. O atendente acessa a fila de chamados abertos.
-2. O sistema lista os chamados ordenados por data de abertura, destacando os próximos do limite de SLA.
-3. O atendente seleciona um chamado.
-4. O sistema exibe os detalhes do chamado e o histórico do cliente.
-5. O atendente define a prioridade (Baixa, Média, Alta ou Crítica).
-6. O sistema exibe os técnicos disponíveis e a quantidade de chamados de cada um.
-7. O atendente seleciona um técnico e confirma.
-8. O sistema altera o status para "Em atendimento", calcula o prazo de SLA conforme a prioridade e registra a ação no histórico.
-9. O sistema notifica o técnico e o cliente (inclui UC "Notificar cliente").
+**Ator principal:** Atendente
 
-**Fluxos alternativos**
-- **7a. Problema exige visita presencial:** o atendente aciona "Agendar visita técnica" (extensão), escolhe data e horário com o cliente e o fluxo continua no passo 8.
-- **5a. Problema resolvido na triagem:** o atendente orienta o cliente remotamente, registra a solução e encerra o chamado. O caso de uso termina.
+**Descrição:** O atendente olha os chamados abertos, define a prioridade e escolhe um técnico para resolver.
 
-**Fluxos de exceção**
-- **6a. Nenhum técnico disponível:** o sistema informa que não há técnicos livres. O chamado permanece na fila com a prioridade definida e o atendente é alertado.
-- **7b. Chamado já atribuído por outro atendente:** o sistema informa o conflito e recarrega a fila (volta ao passo 2).
+**Pré-condição:** O atendente precisa estar logado e ter pelo menos um chamado aberto.
 
-**Regras de negócio**
-- **RN03:** prazos de SLA: Crítica 4 h, Alta 8 h, Média 24 h, Baixa 48 h.
-- **RN04:** um técnico pode ter no máximo 5 chamados em andamento ao mesmo tempo.
+**Pós-condição:** O chamado fica com status "Em atendimento" e com um técnico responsável.
+
+**Fluxo principal:**
+1. O atendente entra na lista de chamados abertos.
+2. O sistema mostra os chamados, do mais antigo para o mais novo.
+3. O atendente escolhe um chamado e vê os detalhes.
+4. O atendente define a prioridade (baixa, média ou alta).
+5. O sistema mostra os técnicos disponíveis.
+6. O atendente escolhe o técnico e confirma.
+7. O sistema muda o status para "Em atendimento".
+8. O sistema avisa o técnico e o cliente.
+
+**Fluxos alternativos:**
+- 3a. Se o problema for simples, o atendente resolve com o cliente por telefone e já encerra o chamado.
+- 6a. Se precisar ir até o local, o atendente agenda uma visita técnica com o cliente (Agendar visita técnica).
+
+**Fluxos de exceção:**
+- 5a. Se não tiver nenhum técnico disponível, o chamado continua na fila e o sistema avisa o atendente.
