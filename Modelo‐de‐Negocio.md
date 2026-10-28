@@ -5,7 +5,8 @@ Grupo: Paulo 10780379 e Pedro 10440155
 O modelo de domínio mostra os principais conceitos do negócio do ConectaSuporte, os atributos de cada um e como eles se relacionam. Ele foi feito no draw.io a partir dos casos de uso do TG1 (não mostra métodos nem detalhes de implementação).
 
 ## Diagrama
-<img width="2082" height="1774" alt="modelo-de-dominio" src="https://github.com/user-attachments/assets/0e32646f-6395-42b8-8c42-047b88090832" />
+
+<img width="2114" height="1650" alt="TG2-ConectaSuporte-modelo-de-dominio" src="https://github.com/user-attachments/assets/11c6c619-5c71-48a9-88f6-b1827a8817f5" />
 
 
 
