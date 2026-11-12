@@ -115,23 +115,7 @@ O atendente olha os chamados abertos, define a prioridade e escolhe um técnico.
 - REQ-10: O sistema deve mudar o status do chamado para "Em atendimento" quando o técnico for escolhido.
 - REQ-11: O sistema deve permitir que o atendente encerre o chamado se resolver por telefone.
 
-### 4.3 Agendar visita técnica
-
-**Descrição e prioridade**
-
-Quando o técnico precisa ir até o local, o atendente agenda a visita com o cliente. Prioridade: média.
-
-**Sequência de Estímulo/Resposta**
-
-1. O atendente escolhe a data e o período (manhã ou tarde).
-2. O sistema salva a visita e avisa o cliente e o técnico.
-
-**Requisitos funcionais**
-
-- REQ-12: O sistema deve permitir agendar data e período da visita.
-- REQ-13: O sistema não deve deixar marcar duas visitas no mesmo horário para o mesmo técnico.
-
-### 4.4 Consultar ordens de serviço e registrar atendimento
+### 4.3 Consultar ordens de serviço e registrar atendimento
 
 **Descrição e prioridade**
 
@@ -145,59 +129,9 @@ O técnico vê as ordens de serviço dele e registra o que fez para resolver o p
 
 **Requisitos funcionais**
 
-- REQ-14: O sistema deve mostrar para o técnico só as ordens de serviço dele.
-- REQ-15: O sistema deve permitir registrar o que foi feito e a solução.
-- REQ-16: O sistema deve encerrar o chamado depois do registro do atendimento.
-
-### 4.5 Acompanhar chamado e avaliar atendimento
-
-**Descrição e prioridade**
-
-O cliente vê como está o chamado e, depois de encerrado, avalia o atendimento. Prioridade: média.
-
-**Sequência de Estímulo/Resposta**
-
-1. O cliente entra em "Meus chamados" e vê o status.
-2. Quando o chamado é encerrado o sistema pede uma avaliação.
-3. O cliente dá uma nota de 1 a 5 e pode deixar um comentário.
-
-**Requisitos funcionais**
-
-- REQ-17: O sistema deve mostrar o status de cada chamado do cliente.
-- REQ-18: O sistema deve avisar o cliente por e-mail quando o status do chamado mudar.
-- REQ-19: O sistema deve permitir avaliar o atendimento com nota de 1 a 5.
-
-### 4.6 Gerenciar usuários e autenticar-se
-
-**Descrição e prioridade**
-
-Todos precisam fazer login. O administrador cadastra e altera os usuários. Prioridade: alta.
-
-**Sequência de Estímulo/Resposta**
-
-1. O usuário digita e-mail e senha e o sistema mostra as opções do perfil dele.
-2. O administrador cadastra, edita ou bloqueia um usuário.
-
-**Requisitos funcionais**
-
-- REQ-20: O sistema deve pedir e-mail e senha para entrar.
-- REQ-21: O sistema deve mostrar as funções de acordo com o perfil do usuário.
-- REQ-22: O administrador deve poder cadastrar, editar e bloquear usuários.
-
-### 4.7 Gerar relatório de SLA
-
-**Descrição e prioridade**
-
-O administrador gera um relatório para ver se os chamados estão sendo resolvidos no prazo. Prioridade: média.
-
-**Sequência de Estímulo/Resposta**
-
-1. O administrador escolhe o período e o sistema mostra o relatório.
-
-**Requisitos funcionais**
-
-- REQ-23: O sistema deve mostrar a quantidade de chamados e quantos foram resolvidos dentro do prazo.
-- REQ-24: O sistema deve mostrar o tempo médio de atendimento.
+- REQ-12: O sistema deve mostrar para o técnico só as ordens de serviço dele.
+- REQ-13: O sistema deve permitir registrar o que foi feito e a solução.
+- REQ-14: O sistema deve encerrar o chamado depois do registro do atendimento.
 
 ## 5. Requisitos não-funcionais
 
