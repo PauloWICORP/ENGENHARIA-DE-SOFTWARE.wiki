@@ -6,7 +6,8 @@ A Biblioteca Digital é um sistema para gerenciar as obras digitalizadas de uma 
 
 ## Diagrama de Caso de Uso
 
-COLOQUE A IMAGEM AQUI
+<img width="1797" height="1146" alt="TG1-Biblioteca-diagrama-caso-de-uso" src="https://github.com/user-attachments/assets/238adf37-869e-4a1b-84cc-3ae6a1c5ddbc" />
+
 
 Atores:
 - Usuário: estudante, pesquisador ou pessoa do público que acessa e lê as obras da biblioteca
