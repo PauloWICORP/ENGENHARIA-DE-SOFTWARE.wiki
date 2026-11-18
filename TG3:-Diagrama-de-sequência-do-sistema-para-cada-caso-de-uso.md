@@ -1,34 +1,67 @@
-TG3 - Diagrama de Sequência do Sistema (DSS) - ConectaSuporte
+# TG3 - Diagrama de Sequência do Sistema (DSS) - Biblioteca Digital
 
 Grupo: Paulo 10780379 e Pedro 10440155
 
 Para cada especificação de caso de uso do TG1 foi feito um diagrama de sequência do sistema. O DSS mostra só o ator e a fronteira do sistema (:Sistema, visto como caixa-preta): as mensagens que o ator envia para o sistema (eventos do sistema) e as respostas que o sistema devolve, incluindo os fluxos alternativos e de exceção da especificação.
 
-UC01 - Abrir chamado (Paulo)
+## UC01 - Incluir obra (digitalização) (Paulo)
 
-<img width="511" height="498" alt="TG3-ConectaSuporte-DSS-UC01-abrir-chamado" src="https://github.com/user-attachments/assets/b566355c-b000-442c-b416-b59084d7e335" />
-
+```mermaid
+sequenceDiagram
+    actor B as Bibliotecário
+    participant S as :Sistema
+    B->>S: solicitarInclusaoObra()
+    S-->>B: formulário de cadastro da obra
+    B->>S: informarDadosObra(título, autores, categoria, ano, editora, ISBN, idioma, sinopse)
+    B->>S: enviarArquivoDigital(arquivo)
+    B->>S: confirmarInclusao()
+    alt campos obrigatórios não preenchidos (6b)
+        S-->>B: mensagem "Preencha os campos obrigatórios"
+    else arquivo não é PDF ou EPUB (6c)
+        S-->>B: mensagem "Formato não suportado"
+    else ISBN já cadastrado (6a)
+        S-->>B: aviso de obra existente e opção de atualizar
+    else dados válidos
+        S-->>B: "Obra incluída com sucesso" e código da obra
+    end
+```
 
 Eventos do sistema:
+- solicitarInclusaoObra(): o bibliotecário abre o cadastro de obra.
+- informarDadosObra(...): informa os dados da obra.
+- enviarArquivoDigital(arquivo): envia o arquivo digitalizado (PDF ou EPUB).
+- confirmarInclusao(): o sistema valida e responde com sucesso, aviso de ISBN repetido ou erro.
 
-solicitarAberturaChamado(): o cliente clica em "Abrir chamado" e o sistema mostra os serviços dele.
-selecionarServico(servico): o cliente escolhe o serviço com problema (se ele só tem um serviço, o sistema já escolhe - fluxo 3a).
-informarProblema(tipoProblema, descricao): informa o tipo do problema e a descrição.
-enviarChamado(): o sistema devolve o protocolo e manda o e-mail, ou mostra erro se a descrição estiver vazia (4a) ou se já existir chamado aberto para o serviço (6a).
+## UC02 - Gerar questionário com IA (Pedro)
 
-Obs.: no fluxo alternativo 1a quem abre o chamado é o Sistema de Monitoramento, de forma automática, sem interação do cliente.
-
-UC02 - Triar e atribuir chamado (Pedro)
-
-<img width="610" height="675" alt="TG3-ConectaSuporte-DSS-UC02-triar-chamado" src="https://github.com/user-attachments/assets/e3b00aca-5967-47a2-a6bb-e85b82048f52" />
-
+```mermaid
+sequenceDiagram
+    actor U as Usuário
+    participant S as :Sistema
+    U->>S: solicitarGeracaoQuestionario()
+    S-->>U: lista de obras salvas / lidas pelo usuário
+    U->>S: selecionarObras(listaObras)
+    S-->>U: opções do questionário
+    U->>S: definirOpcoes(quantidadeQuestoes, nivelDificuldade)
+    U->>S: confirmarGeracao()
+    alt nenhuma obra selecionada (6a)
+        S-->>U: mensagem "Selecione pelo menos uma obra"
+    else mais de 5 obras (3a)
+        S-->>U: mensagem "Limite de 5 obras por questionário"
+    else falha ao gerar (7a)
+        S-->>U: mensagem "Não foi possível gerar agora, tente mais tarde"
+    else geração concluída
+        S-->>U: questionário gerado (questões e alternativas)
+        opt salvar questionário (8a)
+            U->>S: salvarQuestionario()
+            S-->>U: confirmação "Questionário salvo"
+        end
+    end
+```
 
 Eventos do sistema:
-
-listarChamadosAbertos(): o sistema mostra os chamados abertos, do mais antigo para o mais novo.
-selecionarChamado(protocolo): o atendente vê os detalhes do chamado.
-encerrarChamado(protocolo, solucao): se o problema foi resolvido por telefone (3a).
-definirPrioridade(prioridade): define baixa, média ou alta; o sistema mostra os técnicos disponíveis ou avisa que não tem nenhum (5a).
-atribuirTecnico(tecnico): escolhe o técnico.
-agendarVisita(data, periodo): opcional, quando precisa ir até o local (6a - Agendar visita técnica).
-confirmarAtribuicao(): o sistema muda o status para "Em atendimento" e avisa o técnico e o cliente.
+- solicitarGeracaoQuestionario(): o usuário inicia a geração e o sistema mostra as obras dele.
+- selecionarObras(listaObras): escolhe um livro ou um conjunto de livros (até 5).
+- definirOpcoes(quantidadeQuestoes, nivelDificuldade): define as opções.
+- confirmarGeracao(): o sistema devolve o questionário ou uma mensagem de erro.
+- salvarQuestionario(): opcional, guarda o questionário na conta do usuário.
