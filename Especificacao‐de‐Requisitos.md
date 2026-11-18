@@ -1,4 +1,4 @@
-# TG4 - Especificação de Requisitos de Software - ConectaSuporte
+# TG4 - Especificação de Requisitos de Software - Biblioteca Digital
 
 Grupo: Paulo (10780379) e Pedro (10440155)
 
@@ -6,156 +6,135 @@ Grupo: Paulo (10780379) e Pedro (10440155)
 
 | Versão | Data | Descrição | Autor |
 |---|---|---|---|
-| 1.0 | 24/09/2026 | Casos de uso (TG1). | Paulo e Pedro |
-| 1.1 | 29/10/2026 | Modelo de domínio e DSS (TG2 e TG3). | Paulo e Pedro |
-| 2.0 | 12/11/2026 | Documento de requisitos (TG4). | Paulo e Pedro |
+| 1.0 | 18/11/2026 | Primeira versão do documento de requisitos da Biblioteca Digital. | Paulo e Pedro |
 
 ## 1. Introdução
 
 ### 1.1 Propósito e escopo do produto
 
-O ConectaSuporte é um sistema para um provedor de internet controlar os chamados de suporte. Quando a internet do cliente tem algum problema ele abre um chamado, o atendente vê o chamado e passa para um técnico, e o técnico resolve e registra o que fez. O sistema de monitoramento também pode abrir chamado sozinho quando um link cai.
+A Biblioteca Digital é um sistema para gerenciar as obras digitalizadas de uma biblioteca. A digitalização de acervos está crescendo, mas além de digitalizar é preciso um sistema para organizar essas obras e deixar elas disponíveis. Com o sistema, leitores de qualquer lugar do mundo conseguem acessar as obras pela internet, de forma democrática e com baixo custo.
 
-O objetivo é organizar o suporte, diminuir o tempo para resolver os problemas e deixar o cliente sabendo o que está acontecendo com o chamado dele. Com os relatórios de SLA a empresa consegue ver se está cumprindo os prazos, o que ajuda a deixar os clientes mais satisfeitos.
-
-O sistema não vai cuidar de cobrança, venda de planos nem do monitoramento da rede em si (isso é feito por outro sistema).
+O sistema permite que os bibliotecários incluam (digitalizem), atualizem, removam e consultem obras, e que os usuários consultem, leiam, salvem livros, façam comentários, peçam resumos das obras feitos por IA e gerem questionários de um livro ou de um conjunto de livros usando IA.
 
 ## 2. Descrição Geral
 
 ### 2.1 Perspectiva do produto
 
-É um sistema feito sob medida para o provedor (não é um produto de prateleira). Ele se comunica com o Sistema de Monitoramento, que avisa quando um link cai, e usa e-mail para mandar avisos para o cliente.
+É um sistema novo, feito sob medida para a biblioteca (não é um produto de prateleira). Ele usa um serviço de inteligência artificial para gerar os resumos e os questionários.
 
 ### 2.2 Funções do produto
 
-- Abrir chamado
-- Acompanhar chamado
-- Triar e atribuir chamado
-- Agendar visita técnica
-- Consultar ordens de serviço
-- Registrar atendimento técnico
-- Notificar cliente
-- Avaliar atendimento
-- Gerenciar usuários
-- Gerar relatório de SLA
-- Autenticar-se
+- Cadastrar-se e autenticar-se
+- Consultar obras
+- Ler obra
+- Salvar livro
+- Adicionar comentário
+- Resumir obra com IA
+- Gerar questionário com IA
+- Incluir obra (digitalização)
+- Atualizar obra
+- Remover obra
 
 ### 2.3 Usuários e características de uso
 
-- **Cliente:** quem contrata a internet. Abre chamados, acompanha e avalia o atendimento. Só vê os chamados dele.
-- **Atendente:** pessoa do suporte que analisa os chamados, define a prioridade e escolhe o técnico.
-- **Técnico de Campo:** resolve o problema e registra o atendimento. Só vê as ordens de serviço dele.
-- **Administrador:** cuida dos usuários e vê os relatórios. Tem acesso a tudo.
-- **Sistema de Monitoramento:** sistema externo que avisa quando um link cai e abre chamado automático.
+- **Usuário:** estudantes, pesquisadores e público em geral que querem acessar o conteúdo das obras. Podem consultar, ler, salvar, comentar, resumir e gerar questionários. Só veem os próprios livros salvos, comentários e questionários.
+- **Bibliotecário:** funcionário da biblioteca responsável pelo acervo. Pode incluir, atualizar, remover e consultar obras.
 
 ### 2.4 Ambiente Operacional
 
-Sistema web, que funciona no navegador (Chrome, Edge ou Firefox) no computador e também no celular. Vai ficar hospedado em um servidor na nuvem com banco de dados.
+Sistema web, que funciona no navegador (Chrome, Edge ou Firefox) no computador e também no celular. Vai ficar hospedado em um servidor na nuvem com banco de dados e armazenamento para os arquivos das obras.
 
 ## 3. Requisitos de interface externa
 
 ### 3.1 Interface de usuário
 
-Telas simples e em português. O cliente vê os serviços dele e um botão para abrir chamado, e uma lista dos chamados com o status. O atendente vê uma lista de chamados abertos (do mais antigo para o mais novo). O técnico vê as ordens de serviço dele, com uma tela que funcione bem no celular.
+Telas simples e rápidas de usar, que é o principal critério de qualidade do sistema. O usuário tem uma busca de obras na tela inicial, uma tela de leitura e uma área com os livros salvos e questionários. O bibliotecário tem uma tela para cadastrar e editar as obras.
 
 ### 3.2 Interface de hardware
 
-Não precisa de nenhum hardware especial, só computador ou celular com internet.
+Não precisa de nenhum hardware especial, só computador ou celular com internet. A digitalização das obras é feita antes, com scanner, e o bibliotecário só envia o arquivo pronto.
 
 ### 3.3 Interface de software
 
-Integração com o Sistema de Monitoramento (recebe os alertas de queda do link) e com um serviço de e-mail para mandar os avisos.
+Integração com um serviço de inteligência artificial para gerar os resumos e os questionários.
 
 ### 3.4 Interface de comunicação
 
-Acesso pela internet usando HTTPS. Os avisos para o cliente são enviados por e-mail.
+Acesso pela internet usando HTTPS.
 
 ## 4. Recursos do sistema
 
-### 4.1 Abrir chamado
+### 4.1 Incluir obra (digitalização)
 
 **Descrição e prioridade**
 
-O cliente abre um chamado para informar um problema na internet. Prioridade: alta.
+O bibliotecário cadastra uma obra nova e envia o arquivo digitalizado. Prioridade: alta.
 
 **Sequência de Estímulo/Resposta**
 
-1. O cliente clica em "Abrir chamado" e o sistema mostra os serviços dele.
-2. O cliente escolhe o serviço, o tipo de problema e escreve a descrição.
-3. O cliente clica em "Enviar" e o sistema salva e mostra o número do protocolo.
-4. O sistema manda um e-mail com o protocolo.
+1. O bibliotecário clica em "Incluir obra" e o sistema mostra o formulário.
+2. O bibliotecário informa os dados da obra e envia o arquivo (PDF ou EPUB).
+3. O sistema valida e salva a obra, que já aparece na consulta.
 
 **Requisitos funcionais**
 
-- REQ-1: O sistema deve mostrar os serviços de internet do cliente.
-- REQ-2: O sistema deve obrigar o cliente a preencher o tipo de problema e a descrição.
-- REQ-3: O sistema deve gerar um número de protocolo para cada chamado.
-- REQ-4: O sistema deve mandar um e-mail com o protocolo para o cliente.
-- REQ-5: O sistema não deve deixar abrir dois chamados para o mesmo serviço ao mesmo tempo.
-- REQ-6: O sistema deve abrir chamado automático quando o Sistema de Monitoramento avisar que o link caiu.
+- REQ-1: O sistema deve permitir cadastrar título, autor(es), categoria, ano, editora, ISBN, idioma e sinopse da obra.
+- REQ-2: O sistema deve aceitar arquivos nos formatos PDF e EPUB.
+- REQ-3: O sistema deve obrigar o preenchimento de título, autor, categoria e arquivo.
+- REQ-4: O sistema não deve deixar cadastrar duas obras com o mesmo ISBN.
+- REQ-5: O sistema deve permitir que o bibliotecário atualize e remova obras.
 
-### 4.2 Triar e atribuir chamado
+### 4.2 Consultar e ler obra
 
 **Descrição e prioridade**
 
-O atendente olha os chamados abertos, define a prioridade e escolhe um técnico. Prioridade: alta.
+O usuário procura uma obra e lê online. Prioridade: alta.
 
 **Sequência de Estímulo/Resposta**
 
-1. O atendente entra na lista de chamados abertos.
-2. O atendente escolhe um chamado e define a prioridade.
-3. O sistema mostra os técnicos disponíveis e o atendente escolhe um.
-4. O sistema muda o status para "Em atendimento" e avisa o técnico e o cliente.
+1. O usuário digita o que procura e o sistema mostra as obras encontradas.
+2. O usuário escolhe uma obra e clica em "Ler".
+3. O sistema abre a obra na página onde ele parou da última vez.
 
 **Requisitos funcionais**
 
-- REQ-7: O sistema deve listar os chamados abertos do mais antigo para o mais novo.
-- REQ-8: O sistema deve permitir definir a prioridade (baixa, média ou alta).
-- REQ-9: O sistema deve mostrar só os técnicos disponíveis.
-- REQ-10: O sistema deve mudar o status do chamado para "Em atendimento" quando o técnico for escolhido.
-- REQ-11: O sistema deve permitir que o atendente encerre o chamado se resolver por telefone.
+- REQ-6: O sistema deve permitir buscar obras por título, autor ou categoria.
+- REQ-7: O sistema deve mostrar a obra para leitura no navegador.
+- REQ-8: O sistema deve guardar a página onde o usuário parou.
+- REQ-9: O sistema deve permitir salvar o livro e adicionar comentários na obra.
 
-### 4.3 Consultar ordens de serviço e registrar atendimento
+### 4.3 Gerar questionário com IA
 
 **Descrição e prioridade**
 
-O técnico vê as ordens de serviço dele e registra o que fez para resolver o problema. Prioridade: alta.
+O usuário escolhe um livro ou um conjunto de livros e o sistema gera um questionário usando IA. Prioridade: média.
 
 **Sequência de Estímulo/Resposta**
 
-1. O técnico abre a lista das ordens de serviço dele.
-2. O técnico escolhe uma ordem e vê os dados do cliente e do problema.
-3. Depois de resolver, ele escreve o que foi feito e encerra.
+1. O usuário clica em "Gerar questionário" e escolhe as obras.
+2. O usuário escolhe a quantidade de questões e o nível de dificuldade.
+3. O sistema gera e mostra o questionário.
 
 **Requisitos funcionais**
 
-- REQ-12: O sistema deve mostrar para o técnico só as ordens de serviço dele.
-- REQ-13: O sistema deve permitir registrar o que foi feito e a solução.
-- REQ-14: O sistema deve encerrar o chamado depois do registro do atendimento.
+- REQ-10: O sistema deve permitir escolher de 1 a 5 obras para o questionário.
+- REQ-11: O sistema deve gerar questões com alternativas e resposta certa usando IA.
+- REQ-12: O sistema deve permitir salvar o questionário na conta do usuário.
+- REQ-13: O sistema também deve gerar resumos das obras usando IA.
 
 ## 5. Requisitos não-funcionais
 
-- RNF-1: O sistema deve ser fácil de usar, o cliente tem que conseguir abrir um chamado rápido.
+- RNF-1: O sistema deve ser simples e fácil de usar (principal critério de qualidade).
 - RNF-2: As telas devem carregar em até 3 segundos.
-- RNF-3: O sistema deve funcionar 24 horas por dia, porque a internet pode cair a qualquer hora.
-- RNF-4: As senhas devem ser guardadas criptografadas.
-- RNF-5: Cada usuário só pode ver o que o perfil dele permite.
+- RNF-3: O sistema deve ficar disponível 24 horas por dia, porque os leitores podem estar em qualquer lugar do mundo.
+- RNF-4: As senhas devem ser guardadas criptografadas e só o bibliotecário pode alterar o acervo.
+- RNF-5: Deve ser feito backup das obras e dos dados todos os dias.
 - RNF-6: O sistema deve funcionar no computador e no celular.
 
 ## 6. Modelos de análise
 
-Os modelos foram feitos nas entregas anteriores e também estão nas outras páginas desta Wiki.
+Os modelos foram feitos nas entregas anteriores e estão nas outras páginas desta Wiki:
 
-### 6.1 Diagrama de caso de uso (TG1)
-
-<img width="1055" height="807" alt="diagrama-caso-de-uso" src="https://github.com/user-attachments/assets/e86c84ae-dbac-42bd-b2d6-7083d49e54a0" />
-
-### 6.2 Modelo de domínio (TG2)
-
-<img width="2114" height="1650" alt="modelo-de-dominio" src="https://github.com/user-attachments/assets/11c6c619-5c71-48a9-88f6-b1827a8817f5" />
-
-### 6.3 Diagramas de sequência do sistema (TG3)
-
-<img width="511" height="498" alt="DSS UC01 Abrir chamado" src="https://github.com/user-attachments/assets/b566355c-b000-442c-b416-b59084d7e335" />
-
-<img width="610" height="675" alt="DSS UC02 Triar e atribuir chamado" src="https://github.com/user-attachments/assets/e3b00aca-5967-47a2-a6bb-e85b82048f52" />
+- Modelo de caso de uso (TG1): [[Modelo de Caso de Uso|Modelo-de-Caso-de-Uso]]
+- Modelo de domínio (TG2): [[Modelo de Negócio|Modelo‐de‐Negocio]]
+- Diagramas de sequência do sistema (TG3): [[Diagrama de Sequência do Sistema|TG3:-Diagrama-de-sequência-do-sistema-para-cada-caso-de-uso]]
