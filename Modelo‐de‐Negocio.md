@@ -6,7 +6,8 @@ O modelo de domínio mostra os principais conceitos do negócio da Biblioteca Di
 
 ## Diagrama
 
-COLOQUE A IMAGEM AQUI
+<img width="2082" height="1726" alt="TG2-Biblioteca-modelo-de-dominio" src="https://github.com/user-attachments/assets/e54056f8-5d81-406e-a984-285feec62fda" />
+
 
 ## Conceitos (classes)
 
